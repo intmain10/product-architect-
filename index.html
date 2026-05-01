@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shushant Kumar Singh | Product Architect · Pre-Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #0f0f1c;
+    --card: #13131f;
+    --border: rgba(245,158,11,0.15);
+    --gold: #f59e0b;
+    --gold-dim: rgba(245,158,11,0.08);
+    --gold-mid: rgba(245,158,11,0.25);
+    --text: #e8e6f0;
+    --muted: #7a7890;
+    --mono: 'JetBrains Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1), opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* Grid overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8,8,16,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    gap: 4rem;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(245,158,11,0.08) 0%, transparent 70%);
+    top: 50%; left: 30%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name .highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.8rem 2rem;
+    background: var(--gold);
+    color: #080810;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: opacity 0.2s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 0.8rem 2rem;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* Code card */
+  .code-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .code-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .code-dots {
+    display: flex; gap: 0.4rem; margin-bottom: 1.2rem;
+  }
+  .code-dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border);
+  }
+  .code-dots span:nth-child(1) { background: #ff5f57; }
+  .code-dots span:nth-child(2) { background: #febc2e; }
+  .code-dots span:nth-child(3) { background: #28c840; }
+
+  .code-block {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: #a8a0c8;
+  }
+
+  .code-block .k { color: #c792ea; }
+  .code-block .s { color: #c3e88d; }
+  .code-block .v { color: var(--gold); }
+  .code-block .c { color: #546e7a; font-style: italic; }
+  .code-block .f { color: #82aaff; }
+  .code-block .n { color: #f07178; }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .stat {
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* Sections */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    max-width: 800px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 2.5rem;
+    margin-bottom: 3.5rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .timeline-period {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .timeline-company {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-points {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+
+  .timeline-points li {
+    font-size: 0.88rem;
+    color: #9a98b0;
+    line-height: 1.6;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-points li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  .timeline-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s;
+  }
+  .skill-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .skill-card:hover {
+    border-color: var(--gold-mid);
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-card:hover::after { opacity: 1; }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .skill-card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* HIGHLIGHTS / METRICS */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .metric-cell {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    background: var(--card);
+  }
+  .metric-cell.visible { opacity: 1; }
+  .metric-cell:last-child { border-right: none; }
+
+  .metric-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .metric-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-links {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: border-color 0.25s, color 0.25s, transform 0.25s;
+  }
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateX(6px);
+  }
+
+  .contact-link .link-icon {
+    font-size: 1.1rem;
+    width: 20px; text-align: center;
+  }
+
+  .contact-link .link-label {
+    flex: 1;
+  }
+
+  .contact-link .link-arrow {
+    color: var(--muted);
+    transition: transform 0.25s;
+  }
+  .contact-link:hover .link-arrow { transform: translateX(4px); }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    display: flex; gap: 2rem; align-items: flex-start;
+    max-width: 600px;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+  }
+
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.2rem 0.55rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-mid);
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Divider */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 4rem;
+    width: calc(100% - 8rem);
+  }
+
+  /* Floating label */
+  .floating-label {
+    position: fixed;
+    right: 1.5rem; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* Scroll indicator */
+  .scroll-line {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--gold);
+    z-index: 200;
+    transition: width 0.1s linear;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 8px var(--gold); }
+    50% { box-shadow: 0 0 20px var(--gold), 0 0 40px rgba(245,158,11,0.3); }
+  }
+
+  .hero-left { animation: fadeUp 0.8s ease 0.2s both; }
+  .hero-right { animation: fadeUp 0.8s ease 0.5s both; }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 2px; height: 1.1em;
+    background: var(--gold);
+    vertical-align: middle;
+    margin-left: 2px;
+    animation: blink 1.2s step-start infinite;
+  }
+
+  .dot-active {
+    animation: pulse-glow 2.5s ease infinite;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; gap: 3rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .metric-cell:nth-child(2) { border-right: none; }
+    .metric-cell:nth-child(3), .metric-cell:nth-child(4) { border-top: 1px solid var(--border); }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .floating-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- Floating label -->
+<div class="floating-label">Shushant Kumar Singh</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SKS / <span style="opacity:0.5">Portfolio</span></div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#metrics">Impact</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Product Architect · Pre-Sales Specialist</div>
+    <h1 class="hero-name">
+      Shushant<br><span class="highlight">Kumar</span><br>Singh<span class="cursor-blink"></span>
+    </h1>
+    <p class="hero-subtitle">
+      Turning complex technical capabilities into compelling demos that close deals. 
+      Building products, winning enterprise clients, and bridging engineering with business value.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn-primary">View Journey</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="code-card">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <pre class="code-block"><span class="c">// Product Architect @ Genuin</span>
+<span class="k">const</span> <span class="v">shushant</span> = {
+  <span class="n">role</span>:    <span class="s">"Product Architect"</span>,
+  <span class="n">base</span>:    <span class="s">"Ahmedabad, India"</span>,
+  <span class="n">focus</span>: [
+    <span class="s">"Pre-Sales Engineering"</span>,
+    <span class="s">"Demo Architecture"</span>,
+    <span class="s">"Enterprise Clients"</span>,
+  ],
+  <span class="n">stack</span>: [
+    <span class="s">"Python"</span>, <span class="s">"JavaScript"</span>,
+    <span class="s">"iOS"</span>, <span class="s">"Android"</span>, <span class="s">"Web"</span>,
+    <span class="s">"Langchain"</span>,
+  ],
+  <span class="f">convert</span>(): <span class="k">string</span> {
+    <span class="k">return</span> <span class="s">"Demo → POC → Contract"</span>;
+  }
+};</pre>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-number">200+</span>
+        <span class="stat-label">Demos Delivered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">70%</span>
+        <span class="stat-label">Dev Time Saved</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">65%</span>
+        <span class="stat-label">Demo→POC Rate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// 01 — Career</div>
+  <h2 class="section-title">Professional<br><em style="color:var(--gold)">Journey</em></h2>
+  <p class="section-desc">Building from intern to architect at one company, consistently raising the bar on demo quality, sales efficiency, and product strategy.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot dot-active"></div>
+      <div class="timeline-period">Mar 2026 – Present · Full-time</div>
+      <div class="timeline-role">Product Architect</div>
+      <div class="timeline-company">Genuin Codebase LLP · Ahmedabad, India</div>
+      <ul class="timeline-points">
+        <li>Design and build product demos and proof-of-concepts showcasing platform capabilities to enterprise clients, enabling faster decision-making and stronger deal positioning.</li>
+        <li>Develop vertical-specific use cases and demo frameworks creating repeatable assets that accelerate the sales cycle.</li>
+        <li>Collaborate with Product, Architecture, and Engineering teams to translate complex technical features into clear, real-world business solutions.</li>
+        <li>Create integrated demo environments and documentation ensuring consistency and quality across all client touchpoints.</li>
+        <li>Identify customer requirements and align product capabilities with business use cases, bridging technical depth with business value.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag">Technical Product Management</span>
+        <span class="tag">Product Planning</span>
+        <span class="tag">Demo Architecture</span>
+        <span class="tag">Solution Design</span>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">May 2025 – Feb 2026 · Full-time</div>
+      <div class="timeline-role">Pre-Sales Associate</div>
+      <div class="timeline-company">Genuin Codebase LLP · Ahmedabad, India</div>
+      <ul class="timeline-points">
+        <li>Delivered 200+ cross-platform product demos (iOS, Android, Web) for Tier-1 enterprise clients — 30+ demos/month supporting 3–5 sales teams concurrently.</li>
+        <li>Built and maintained a reusable, scalable demo codebase that reduced development time by 70%, enabling handling of more RFPs without increasing headcount.</li>
+        <li>Enabled rapid turnaround (2–3 hours) for urgent demo and POC needs, improving win probability in high-stakes competitive evaluations.</li>
+        <li>Consistently achieved a 60–70% demo-to-POC conversion rate, contributing to shorter sales cycles and smoother pipeline progression.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag">Cross-Platform Demos</span>
+        <span class="tag">RFP/RFI Drafting</span>
+        <span class="tag">Solution Selling</span>
+        <span class="tag">Competitive Intelligence</span>
+      </div>
+    </div>
+
+    <div class="timeline-item" data-animate>
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2024 – May 2025 · Internship</div>
+      <div class="timeline-role">Pre-Sales Solution Intern</div>
+      <div class="timeline-company">Genuin Codebase LLP · Ahmedabad, India</div>
+      <ul class="timeline-points">
+        <li>Delivered 70+ high-impact demos across iOS, Android, and Web — often 30+ per month — helping sales teams win trust with enterprise clients.</li>
+        <li>Built a highly efficient, reusable demo codebase reducing development time by 70%, enabling urgent requests to be turned around in 2–3 hours.</li>
+        <li>Consistently drove a 60–70% demo-to-POC conversion rate, directly accelerating the sales cycle with brands reaching millions of monthly users.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="tag">Demo Development</span>
+        <span class="tag">iOS</span>
+        <span class="tag">Android</span>
+        <span class="tag">Web</span>
+        <span class="tag">Client Communication</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMPACT METRICS -->
+<section id="metrics">
+  <div class="section-label">// 02 — Impact</div>
+  <h2 class="section-title">Numbers That<br><em style="color:var(--gold)">Matter</em></h2>
+
+  <div class="metrics-grid">
+    <div class="metric-cell" data-animate>
+      <span class="metric-num">200+</span>
+      <span class="metric-desc">Cross-Platform Demos Delivered</span>
+    </div>
+    <div class="metric-cell" data-animate>
+      <span class="metric-num">70%</span>
+      <span class="metric-desc">Reduction in Demo Development Time</span>
+    </div>
+    <div class="metric-cell" data-animate>
+      <span class="metric-num">65%</span>
+      <span class="metric-desc">Demo-to-POC Conversion Rate</span>
+    </div>
+    <div class="metric-cell" data-animate>
+      <span class="metric-num">2–3h</span>
+      <span class="metric-desc">Turnaround for Urgent Demo Requests</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 03 — Expertise</div>
+  <h2 class="section-title">Skills &<br><em style="color:var(--gold)">Capabilities</em></h2>
+  <p class="section-desc">A blend of technical depth and strategic sales thinking — from building scalable demo pipelines to closing enterprise deals.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card" data-animate>
+      <span class="skill-icon">🎯</span>
+      <h3>Demo Architecture</h3>
+      <p>Designing reusable, scalable demo codebases across iOS, Android, and Web — turning 30+ client pitches per month into consistent wins.</p>
+    </div>
+    <div class="skill-card" data-animate>
+      <span class="skill-icon">🚀</span>
+      <h3>Pre-Sales Engineering</h3>
+      <p>RFP/RFI drafting, POC development, competitive intelligence, and solution selling for Tier-1 enterprise clients.</p>
+    </div>
+    <div class="skill-card" data-animate>
+      <span class="skill-icon">⚙️</span>
+      <h3>Technical Product Management</h3>
+      <p>Product planning, demo ecosystem management, and bridging engineering with business stakeholders to drive adoption.</p>
+    </div>
+    <div class="skill-card" data-animate>
+      <span class="skill-icon">💻</span>
+      <h3>Software Development</h3>
+      <p>Python, JavaScript, Langchain — building cross-platform solutions and AI-powered integrations for modern enterprise platforms.</p>
+    </div>
+    <div class="skill-card" data-animate>
+      <span class="skill-icon">🤝</span>
+      <h3>Client Relationship Management</h3>
+      <p>Strategic account planning, persuasive negotiation, knowledge transfer, and long-term enterprise client success.</p>
+    </div>
+    <div class="skill-card" data-animate>
+      <span class="skill-icon">☁️</span>
+      <h3>Cloud & Agile</h3>
+      <p>Cloud Core fundamentals, JIRA, SCRUM — shipping fast, iterating smart, and collaborating cross-functionally.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">// 04 — Education</div>
+  <h2 class="section-title" style="margin-bottom:2rem">Academic<br><em style="color:var(--gold)">Background</em></h2>
+
+  <div class="edu-card">
+    <div>
+      <div class="edu-year">Oct 2021 – May 2025</div>
+    </div>
+    <div>
+      <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+      <div class="edu-school">Charotar University of Science & Technology (CHARUSAT)</div>
+      <span class="badge">🏅 Distinction</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// 05 — Contact</div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="section-title">Let's Build<br><em style="color:var(--gold)">Together</em></h2>
+      <p class="section-desc" style="margin-bottom:0">Whether it's enterprise demos, product strategy, or pre-sales collaboration — let's connect and make something happen.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:singhshushantkumar8@gmail.com" class="contact-link">
+        <span class="link-icon">✉</span>
+        <span class="link-label">singhshushantkumar8@gmail.com</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="tel:+918757263426" class="contact-link">
+        <span class="link-icon">☎</span>
+        <span class="link-label">+91 8757 263 426</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="#" class="contact-link">
+        <span class="link-icon">📍</span>
+        <span class="link-label">Ahmedabad, Gujarat, India</span>
+        <span class="link-arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/shushant-kumar-singh/" class="contact-link">
+        <span class="link-icon">in</span>
+        <span class="link-label">LinkedIn Profile</span>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Shushant Kumar Singh</span>
+  <span style="color:var(--border)">—</span>
+  <span>Product Architect · Ahmedabad, India</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(2)';
+      ring.style.opacity = '1';
+      ring.style.transform += ' scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  // Scroll progress
+  const scrollLine = document.getElementById('scrollLine');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    scrollLine.style.width = pct + '%';
+  });
+
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('[data-animate]').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 120;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
